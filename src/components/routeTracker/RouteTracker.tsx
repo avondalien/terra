@@ -60,10 +60,12 @@ const RouteTracker = (props: RouteTrackerProps) => {
                     </Stack>
                 </CardContent>
             </Card>
-            {arrivals.slice(0, 5).map(t => (
-                <TimeChip 
+            {arrivals.slice(0, 5).map((t, i) => (
+                <TimeChip
                     id={t.id}
-                    key={t.id} 
+                    // Include the index so keys stay unique even if the provider
+                    // sends duplicate arrival ids; duplicate keys leave stale chips behind.
+                    key={`${t.id}-${i}`}
                     currentTime={currentTime} 
                     expectedTime={t.expectedTime}
                     backgroundColor={backgroundColor}
